@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "reviewed_commit": "ef790055b0d01a7db0885f7859794bc98767d28f",
+  "url": "https://xspect.gg/collections",
+  "client": "Python urllib.request, standard client settings",
+  "preflight_http_status": 403,
+  "live_test_run_started": false,
+  "live_cases_executed": 0,
+  "previous_ci_run": 49111941231,
+  "dry_run": {
+    "command": "mvn -o -B -ntp clean test -Dcucumber.execution.dry-run=true",
+    "result": "BUILD SUCCESS",
+    "discovered_cases": 9,
+    "failures": 0,
+    "errors": 0,
+    "browser_started": false
+  }
+}

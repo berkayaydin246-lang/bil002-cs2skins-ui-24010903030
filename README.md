@@ -34,6 +34,8 @@ Sonuçları arşivlemeden aynı çıktı yollarına yeni bir koşu yazmayın. Dr
 
 13 Aralık 2026’daki tek tam CI koşusunda 6 vaka geçti ve 3 vaka hata verdi. Ardından test altyapısı düzeltildi. Son yerel hedefli denemede REL-03 zaman aşımı açık kaldı. [Sonuç ve kanıtlar](docs/RAPOR.md) · [GitHub Actions](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49111941231)
 
+Son kalite kontrolünde, `ef79005` üzerindeki çevrimdışı derleme ve dokuz vakanın dry run keşfi başarılı oldu. Koleksiyon dizini erişim ön kontrolünde HTTP 403 döndürdüğü için yeni canlı koşu başlatılmadı. CL-01 ve REL-02 düzeltmelerinin canlı doğrulaması açık. [Erişim ve dry run özeti](docs/test-kanitlari/erisim-on-kontrolu.json)
+
 ## Proje yapısı
 
 ```text

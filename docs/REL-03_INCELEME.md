@@ -17,3 +17,5 @@
 - DOM okumaları bekleme içinde yeniden konumlandırıldı. Tek hedefli Windows tanısında `href=/collections/anubis, target=null, center=link, windows=1` kaydedildi. Selenium tıklamasından sonra `path=/weapons/awp/black-nile, windows=1` kaydedildi. URL beklemesi yeniden zaman aşımına uğradı. [Tanı özeti](test-kanitlari/sonuc-ozeti.json) · [Firefox görüntüsü](img/rel-03-yerel.png)
 
 Yerel tanı görünür doğru öğeyi, doğru href’i, tek pencereyi ve tıklama merkezini doğruladı. O anki fiziksel örtüşme açıklaması desteklenmedi. İstemci gezinmesinin neden tamamlanmadığı ve bunun site kusuru sayılıp sayılmayacağı açık kaldı. REL-03 başarısızlık olarak raporlanır. [Nihai Kısım 2 raporu](RAPOR.md)
+
+Son kalite kontrolü koleksiyon dizini ön kontrolünde HTTP 403 ile durdu. REL-03 bu kontrolde çalışmadı. Gezinmenin önceki zaman aşımı sonucu ve doğrulanmamış kök neden kaydı korunuyor. [Erişim ön kontrolü](test-kanitlari/erisim-on-kontrolu.json)

@@ -58,3 +58,5 @@ Son koşu yalnız REL-03’ü çalıştırdı. Summary bölümündeki Anubis ba�
 Dokuz farklı vakanın sekizi en son çalıştırıldığı koşuda geçti. Son tek vakalı koşuda diğer sekiz vaka etiket filtresinin dışında kaldı. 403, 429 veya CAPTCHA kaydedilmedi. Canlı siteye yapılan ziyaretleri sınırlamak için yeni bir tam koşu başlatılmadı.
 
 Bu tablo önceki Windows koşularının vaka birleşimini gösterir. Aşama 6’daki tek yeni tam koşu GitHub Actions’da 6 geçen ve 3 hata ile tamamlandı. Nihai CI ve daha sonraki tek yerel tanı, ayrı sonuçlar halinde raporda bulunur. [Nihai sonuçlar ve kanıt](RAPOR.md)
+
+Güncel `ef79005` için son temiz Maven dry run dokuz vakayı ve adım eşleşmelerini doğruladı. Koleksiyon dizininin erişim ön kontrolü HTTP 403 döndürdüğü için canlı aşamaya geçilmedi. Yukarıdaki geçmiş sonuçlar ayrı tutuldu. [Son kalite kontrolü](test-kanitlari/erisim-on-kontrolu.json)

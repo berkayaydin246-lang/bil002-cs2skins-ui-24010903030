@@ -77,9 +77,12 @@ Step Definitions, yalnızca Page Object metotlarını çağırır. Katalogda eri
 | Önceki Windows koşularının vaka birleşimi | Farklı tam ve hedefli koşular, 9 farklı vaka | 8 geçti, REL-03 zaman aşımı. |
 | **Tek nihai GitHub Actions tam koşusu** | Ubuntu 24.04, Java 17, Firefox 161.0 headless, geckodriver 0.37.1, 9 vaka | **6 geçti, 3 hata, 0 atlama. BUILD FAILURE.** |
 | Son yerel hedefli tanı | Windows, Firefox 162.0 headless, yalnız REL-03 | 1 zaman aşımı. Diğer 8 vaka filtre dışı. |
-| Son temiz Maven dry run | 2 feature, 7 bildirim, 9 keşfedilen vaka | Adım eşleşmeleri başarılı. Tarayıcı kullanılmadı. |
+| Son temiz Maven dry run (`ef79005`) | 2 feature, 7 bildirim, 9 keşfedilen vaka | Adım eşleşmeleri başarılı. Tarayıcı kullanılmadı. |
+| Güncel commit için canlı koşu ön kontrolü (`ef79005`) | Standart HTTP istemcisiyle koleksiyon dizinine tek erişim | HTTP 403. Yeni canlı koşu başlatılmadı, 0 canlı vaka çalıştı. |
 
-Nihai CI’da CL-02, CL-03, CL-04 ve REL-01A/B/C geçti. CL-01, REL-02 ve REL-03 hata verdi. Üç Outline satırının her biri CI’da gerçekten çalıştı ve geçti. Tek CI koşusu `e57b04d` üzerinde elle tetiklendi. Düzeltmeler sonrasında tam koşu yeniden tetiklenmedi. 403, 429 veya CAPTCHA kaydedilmedi. [GitHub Actions koşusu](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49111941231) · [Cucumber HTML](test-kanitlari/cucumber.html) · [Vaka bazlı koşum özeti](test-kanitlari/sonuc-ozeti.json)
+Son gerçekleşen tam CI’da CL-02, CL-03, CL-04 ve REL-01A/B/C geçti. CL-01, REL-02 ve REL-03 hata verdi. Üç Outline satırının her biri gerçekten çalıştı ve geçti. Bu koşu `e57b04d` üzerinde elle tetiklendi. O koşuda 403, 429 veya CAPTCHA kaydedilmedi. [GitHub Actions koşusu](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49111941231) · [Cucumber HTML](test-kanitlari/cucumber.html) · [Vaka bazlı koşum özeti](test-kanitlari/sonuc-ozeti.json)
+
+13 Aralık 2026’daki son kalite kontrolünde kullanım koşullarının 2 Aralık tarihli sürümü incelendi. Standart HTTP istemcisinin `/collections` isteği 403 ile reddedilince Selenium ve GitHub Actions tetiklenmedi. Bu cevap ön kontrol istemcisinin erişimini gösterir. Yeni bir Firefox veya CI sonucu yoktur. CL-01 ve REL-02 düzeltmeleri için canlı doğrulama açık kaldı. Erişim reddi, REL-03 için yeni davranış kanıtı sağlamadı. Test kodu, senaryolar, beklentiler ve CI yapılandırması aynı kaldı. [Erişim ve dry run özeti](test-kanitlari/erisim-on-kontrolu.json) · [Site koşulları](https://xspect.gg/terms)
 
 ![Tek nihai GitHub Actions koşusunun gerçek Cucumber raporu](img/cucumber-ci.png)
 
