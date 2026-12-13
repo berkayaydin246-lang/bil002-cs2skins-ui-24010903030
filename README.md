@@ -32,12 +32,16 @@ Sonuçları arşivlemeden aynı çıktı yollarına yeni bir koşu yazmayın. Dr
 
 **xspect Firefox E2E** iş akışı elle tetiklenir. Ubuntu 24.04 üzerinde Java 17 ve headless Firefox ile tek iş, sıralı dokuz vaka çalıştırır. Test başarısız olursa iş akışı başarısız olur ve raporların yüklenmesi yine denenir. [İş akışı](.github/workflows/ui.yml)
 
+13 Aralık 2026’daki tek tam CI koşusunda 6 vaka geçti ve 3 vaka hata verdi. Ardından test altyapısı düzeltildi. Son yerel hedefli denemede REL-03 zaman aşımı açık kaldı. [Sonuç ve kanıtlar](docs/RAPOR.md) · [GitHub Actions](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49111941231)
+
 ## Proje yapısı
 
 ```text
 pom.xml
 docs/
   ASAMA_0_KURULUM.md
+  RAPOR.md
+  REL-03_INCELEME.md
   TEST_TASARIMI.md
 src/test/
   resources/features/

@@ -1,0 +1,99 @@
+{
+  "ci": {
+    "run": {
+      "id": 49111941231,
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "e57b04d3e09d112e075e249a5c2ad989d3de1c60",
+      "html_url": "https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49111941231",
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "created_at": "2026-12-13T12:53:03Z",
+      "updated_at": "2026-12-13T12:54:42Z"
+    },
+    "artifact_id": 16675626199,
+    "browser": "Firefox 161.0 / Ubuntu 24.04",
+    "surefire": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 3,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "id": "CL-01",
+        "outcome": "error",
+        "reason": "org.openqa.selenium.TimeoutException",
+        "diagnostic": []
+      },
+      {
+        "id": "CL-02",
+        "outcome": "passed",
+        "reason": null,
+        "diagnostic": []
+      },
+      {
+        "id": "CL-03",
+        "outcome": "passed",
+        "reason": null,
+        "diagnostic": []
+      },
+      {
+        "id": "CL-04",
+        "outcome": "passed",
+        "reason": null,
+        "diagnostic": []
+      },
+      {
+        "id": "REL-01A",
+        "outcome": "passed",
+        "reason": null,
+        "diagnostic": []
+      },
+      {
+        "id": "REL-01B",
+        "outcome": "passed",
+        "reason": null,
+        "diagnostic": []
+      },
+      {
+        "id": "REL-01C",
+        "outcome": "passed",
+        "reason": null,
+        "diagnostic": []
+      },
+      {
+        "id": "REL-02",
+        "outcome": "error",
+        "reason": "org.openqa.selenium.StaleElementReferenceException",
+        "diagnostic": []
+      },
+      {
+        "id": "REL-03",
+        "outcome": "error",
+        "reason": "org.openqa.selenium.StaleElementReferenceException",
+        "diagnostic": []
+      }
+    ]
+  },
+  "targeted": {
+    "browser": "Firefox 162.0 / Windows 11",
+    "surefire": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 8
+    },
+    "cases": [
+      {
+        "id": "REL-03",
+        "outcome": "error",
+        "reason": "org.openqa.selenium.TimeoutException",
+        "diagnostic": [
+          "REL-03 before click: href=/collections/anubis, target=null, center=link, windows=1",
+          "REL-03 after click: path=/weapons/awp/black-nile, windows=1"
+        ]
+      }
+    ]
+  }
+}

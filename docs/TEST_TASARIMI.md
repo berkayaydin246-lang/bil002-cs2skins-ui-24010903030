@@ -56,3 +56,5 @@ Son koşu yalnız REL-03’ü çalıştırdı. Summary bölümündeki Anubis ba�
 | REL-03 | Son tek vakalı Firefox koşusu | Gezinme zaman aşımı |
 
 Dokuz farklı vakanın sekizi en son çalıştırıldığı koşuda geçti. Son tek vakalı koşuda diğer sekiz vaka etiket filtresinin dışında kaldı. 403, 429 veya CAPTCHA kaydedilmedi. Canlı siteye yapılan ziyaretleri sınırlamak için yeni bir tam koşu başlatılmadı.
+
+Bu tablo önceki Windows koşularının vaka birleşimini gösterir. Aşama 6’daki tek yeni tam koşu GitHub Actions’da 6 geçen ve 3 hata ile tamamlandı. Nihai CI ve daha sonraki tek yerel tanı, ayrı sonuçlar halinde raporda bulunur. [Nihai sonuçlar ve kanıt](RAPOR.md)

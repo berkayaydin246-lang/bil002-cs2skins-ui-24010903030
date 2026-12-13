@@ -29,6 +29,8 @@ Canlı site eylemleri ve beklemeleri erişim durumunu kontrol eder. Firefox BiDi
 
 İlk odaklı koşuda çerez bildirimi için kullanılan metin seçicisi önce görünmeyen bir `Reject` düğmesini döndürdü ve dört vaka eylem adımında zaman aşımına uğradı. Çerez bildirimi varsa Page Object şimdi görünür `Reject` öğesini seçiyor ve aynı öğenin kapanmasını bekliyor. Bağlantı ve filtre seçimleri de görünür, etkin öğelere uygulanıyor.
 
+Nihai CI, bildirimin kapanmasını beklemenin ayrıca zaman aşımına yol açabildiğini gösterdi. Son kod tıklama hedefini görünümün ortasına alıyor. Başlık ve bağlantı okumaları, DOM yenilenirse aynı WebDriverWait süresi içinde görünür öğeyi yeniden buluyor. [Nihai sonuç ve kapsam](RAPOR.md)
+
 REL-03, skin sayfasındaki tüm koleksiyon bağlantıları yerine Summary bölümünün `Collection` alanındaki bağlantıyı kullanıyor. Bağlantı gerçek WebDriver tıklamasından önce görünümün ortasına kaydırılıyor. Bu vaka aynı koleksiyon başlığını ve kart üyeliğini doğrulamaya devam ediyor.
 
 Cucumber 7.33.0 keşif sırasında dizin için paket seçici öneriyor. PDF s. 28 §6’da tarif edilen `@SelectClasspathResource("features")` korunuyor. Dry run her iki feature ve dokuz vakayı keşfetti.

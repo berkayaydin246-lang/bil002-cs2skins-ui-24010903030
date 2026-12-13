@@ -10,3 +10,10 @@
 | Gerçek site kusuru | Önceki kanıt, tıklamanın beklenen sayfaya ulaşmadığını gösteriyor. Site kusuru ve istemci tarafındaki kesin mekanizma kanıtlanmadı. |
 
 Önceki Windows koşuları yeni uygulama kodundan önce yapılmıştır. Ayrı bir canlı teşhis ziyareti yerine yeni gözlemler tek nihai CI koşusunun mevcut REL-03 vakasında toplanır. Beklenen Anubis başlığı ve Black Nile üyelik assertion’ları korunur.
+
+## Nihai gözlemler
+
+- GitHub Actions’da bağlantı metni okunurken DOM öğesi geçersizleşti. Tıklamadan önce oluşan hata görüntüsü xspect’in `500 / Something went wrong` ekranını gösterdi. Transport durumu veya backend kök nedeni ölçülmedi. [CI raporu](test-kanitlari/cucumber.html) · [Firefox görüntüsü](img/rel-03-ci.png)
+- DOM okumaları bekleme içinde yeniden konumlandırıldı. Tek hedefli Windows tanısında `href=/collections/anubis, target=null, center=link, windows=1` kaydedildi. Selenium tıklamasından sonra `path=/weapons/awp/black-nile, windows=1` kaydedildi. URL beklemesi yeniden zaman aşımına uğradı. [Tanı özeti](test-kanitlari/sonuc-ozeti.json) · [Firefox görüntüsü](img/rel-03-yerel.png)
+
+Yerel tanı görünür doğru öğeyi, doğru href’i, tek pencereyi ve tıklama merkezini doğruladı. O anki fiziksel örtüşme açıklaması desteklenmedi. İstemci gezinmesinin neden tamamlanmadığı ve bunun site kusuru sayılıp sayılmayacağı açık kaldı. REL-03 başarısızlık olarak raporlanır. [Nihai Kısım 2 raporu](RAPOR.md)
