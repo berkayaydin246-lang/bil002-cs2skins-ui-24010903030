@@ -1,6 +1,8 @@
 package tr.edu.sakarya.bil002.cs2skins.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedCondition;
@@ -10,15 +12,14 @@ import tr.edu.sakarya.bil002.cs2skins.support.SiteAccess;
 import java.net.URI;
 import java.time.Duration;
 import java.util.Set;
+import java.util.function.Function;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable;
-import static org.openqa.selenium.support.ui.ExpectedConditions.invisibilityOf;
 import static org.openqa.selenium.support.ui.ExpectedConditions.urlContains;
 import static org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated;
 
 abstract class Page {
     private static final By HEADING = By.cssSelector("main h1");
-    private static final By REJECT_COOKIES = By.xpath("//button[normalize-space()='Reject']");
 
     final WebDriver driver;
     private final SiteAccess access;
@@ -28,6 +29,7 @@ abstract class Page {
         this.driver = driver;
         this.access = access;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(12));
+        this.wait.ignoring(StaleElementReferenceException.class);
     }
 
     protected final void navigate(String path) {
@@ -37,10 +39,11 @@ abstract class Page {
     }
 
     protected final void follow(By locator, String destination) {
-        rejectOptionalCookies();
         Set<String> previousWindows = driver.getWindowHandles();
-        until(browser -> browser.findElements(locator).stream()
-                .filter(WebElement::isDisplayed).filter(WebElement::isEnabled).findFirst().orElse(null)).click();
+        readVisible(locator, element -> {
+            center(element);
+            return elementToBeClickable(element).apply(driver);
+        }).click();
         ExpectedCondition<Boolean> destinationReached = urlContains(SiteAccess.ORIGIN.resolve(destination).toString());
         until(browser -> {
             if (Boolean.TRUE.equals(destinationReached.apply(browser))) {
@@ -67,7 +70,7 @@ abstract class Page {
     }
 
     public final String heading() {
-        return visible(HEADING).getText();
+        return readVisible(HEADING, WebElement::getText);
     }
 
     public final String path() {
@@ -79,6 +82,16 @@ abstract class Page {
         return until(visibilityOfElementLocated(locator));
     }
 
+    protected final <T> T readVisible(By locator, Function<WebElement, T> read) {
+        return until(browser -> browser.findElements(locator).stream()
+                .filter(WebElement::isDisplayed).findFirst().map(read).orElse(null));
+    }
+
+    protected final void center(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', behavior: 'instant' });", element);
+    }
+
     protected final <T> T until(ExpectedCondition<T> condition) {
         return wait.withMessage(condition::toString).until(browser -> {
             access.check(browser);
@@ -86,13 +99,4 @@ abstract class Page {
         });
     }
 
-    private void rejectOptionalCookies() {
-        access.check(driver);
-        WebElement reject = driver.findElements(REJECT_COOKIES).stream()
-                .filter(WebElement::isDisplayed).findFirst().orElse(null);
-        if (reject != null) {
-            until(elementToBeClickable(reject)).click();
-            until(invisibilityOf(reject));
-        }
-    }
 }
