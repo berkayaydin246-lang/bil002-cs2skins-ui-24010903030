@@ -1,0 +1,53 @@
+# BIL 002 Kısım 2 — xspect.gg arayüz testleri
+
+Java 17, Maven, Selenium 4, Cucumber-JVM ve JUnit 5 ile xspect’in herkese açık koleksiyon kataloğu, koleksiyon detayı ve skin detayı sınanır. Testler Firefox ile sıralı çalışır. [Test tasarımı ve PDF izlenebilirliği](docs/TEST_TASARIMI.md) · [xspect kullanım koşulları](https://xspect.gg/terms)
+
+## Çalıştırma
+
+Java 17, Maven ve Firefox gerekir. Firefox ve geckodriver standart konumlarda ise Selenium Manager sürücüyü çözümler. Özel kurulumlarda `FIREFOX_BINARY` ve `GECKODRIVER_PATH` ortam değişkenleri çalıştırılabilir dosyaları seçer.
+
+Önce, siteye bağlanmadan adım eşleşmeleri kontrol edilebilir.
+
+```text
+mvn -B -ntp test "-Dcucumber.execution.dry-run=true"
+```
+
+Canlı testleri başlıksız Firefox ile başlatmak için repo kökünde çalıştırın.
+
+```text
+mvn -B -ntp test
+```
+
+Görünür Firefox seçeneği `mvn -B -ntp test "-Dui.headless=false"` komutudur. Canlı koşu herkese açık gezinme, arama ve filtrelemeyle sınırlıdır. HTTP 403/429 veya bir tarayıcı doğrulama ekranı görülürse sonraki senaryolar tarayıcı açmadan durur.
+
+| Çıktı | Konum |
+| --- | --- |
+| Cucumber HTML ve JSON | `target/cucumber.html` ve `target/cucumber.json` |
+| JUnit/Surefire sonuçları | `target/surefire-reports/` |
+| Başarısız adım görüntüsü | Cucumber eki ve `target/screenshots/` |
+
+Sonuçları arşivlemeden aynı çıktı yollarına yeni bir koşu yazmayın. Dry run yalnızca yapı ve adım eşleşmesi kontrolüdür.
+
+## GitHub Actions
+
+**xspect Firefox E2E** iş akışı elle tetiklenir. Ubuntu 24.04 üzerinde Java 17 ve headless Firefox ile tek iş, sıralı dokuz vaka çalıştırır. Test başarısız olursa iş akışı başarısız olur ve raporların yüklenmesi yine denenir. [İş akışı](.github/workflows/ui.yml)
+
+## Proje yapısı
+
+```text
+pom.xml
+docs/
+  ASAMA_0_KURULUM.md
+  TEST_TASARIMI.md
+src/test/
+  resources/features/
+    koleksiyon_katalogu.feature
+    koleksiyon_skin_iliskileri.feature
+  java/tr/edu/sakarya/bil002/cs2skins/
+    pages/
+    support/
+    stepdefs/
+    runner/
+```
+
+[Kurulum ve sınıf sorumlulukları](docs/ASAMA_0_KURULUM.md)

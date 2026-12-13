@@ -1,0 +1,12 @@
+# REL-03 — köken bağlantısı incelemesi
+
+| Olasılık | Önceki kanıt ve kontrol |
+| --- | --- |
+| Yanlış öğe | Son Windows görüntüsünde Summary altındaki The Anubis Collection bağlantısı görünüyordu. REL-03, `Collection` tanım satırındaki bağlantıyı seçiyor ve metnini doğruluyor. |
+| Yanlış hedef adres | Önceki XPath `/collections/anubis` değerini zaten arıyordu. Nihai kod, semantik olarak seçilen bağlantının gerçek çözülmüş href değerini tıklamadan önce bağımsız assertion ile doğruluyor. |
+| Yeni sekme veya yanlış pencere | Önceki kod yalnız mevcut pencerenin URL’sini okuyor ve pencere sayısını kaydetmiyordu. Yeni kod tıklamadan önce pencere kümesini alıyor, tek bir yeni pencere oluşursa ona geçiyor ve beklenen Anubis adresini doğrulamayı sürdürüyor. |
+| JavaScript gezinmesi veya zamanlama | İlk tam koşuda URL beklemesi geçmesine rağmen önceki başlık okunmuştu. Başlığın yenilenmesi için açık bekleme eklendi. Son Windows tekrarında mevcut pencere URL’si 12 saniye boyunca Black Nile olarak kaldı. |
+| Çerez bildirimi veya örtüşme | İlk hedefli tekrardaki gizli Reject düğmesi test altyapısı hatasıydı. Görünür düğme seçimi düzeltildi. Son Windows ekranında çerez bildirimi yoktu ve bağlantı ekranın ortasındaydı. Yeni kod tıklama öncesi bağlantı merkezindeki öğeyi ve pencere sayısını günlükler. |
+| Gerçek site kusuru | Önceki kanıt, tıklamanın beklenen sayfaya ulaşmadığını gösteriyor. Site kusuru ve istemci tarafındaki kesin mekanizma kanıtlanmadı. |
+
+Önceki Windows koşuları yeni uygulama kodundan önce yapılmıştır. Ayrı bir canlı teşhis ziyareti yerine yeni gözlemler tek nihai CI koşusunun mevcut REL-03 vakasında toplanır. Beklenen Anubis başlığı ve Black Nile üyelik assertion’ları korunur.
