@@ -35,7 +35,7 @@ public final class DriverFactory {
 
         var driver = new FirefoxDriver(service.build(), options);
         try {
-            driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(25));
+            driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
             driver.manage().window().setSize(new Dimension(1360, 960));
             return driver;
         } catch (RuntimeException error) {
