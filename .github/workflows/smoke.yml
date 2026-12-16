@@ -23,7 +23,7 @@ jobs:
           set -o pipefail
           mkdir -p target
           mvn -B -ntp test -Dtest=ProSettingsSmokeTest 2>&1 | tee target/smoke.log || true
-          grep -aE 'SMOKE|durduruldu|Exception' target/smoke.log | head -9 | cut -c1-500 | sed 's/^/::notice::/'
+          grep -aE 'SMOKE|durduruldu|Exception|Could not transfer|Non-resolvable' target/smoke.log | head -9 | cut -c1-500 | sed 's/^/::notice::/'
           grep -q 'SMOKE TAMAM' target/smoke.log
       - uses: actions/upload-artifact@v7
         if: always()
