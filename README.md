@@ -1,59 +1,64 @@
-# BIL 002 Kısım 2 — xspect.gg arayüz testleri
+# BIL 002 Kısım 2 — ProSettings.net CS2 arayüz testleri
 
-Java 17, Maven, Selenium 4, Cucumber-JVM ve JUnit 5 ile xspect’in herkese açık koleksiyon kataloğu, koleksiyon detayı ve skin detayı sınanır. Testler Firefox ile sıralı çalışır. [Test tasarımı ve PDF izlenebilirliği](docs/TEST_TASARIMI.md) · [xspect kullanım koşulları](https://xspect.gg/terms)
+[prosettings.net](https://prosettings.net/lists/cs2/) üzerindeki CS2 profesyonel oyuncu listesi, oyuncu detayı ve takım sayfaları gerçek Firefox ile test edilir. Java 17, Maven, Selenium 4, Cucumber-JVM ve JUnit 5 kullanılır.
+
+[Rapor](docs/RAPOR.md) · [Test tasarımı ve izlenebilirlik](docs/TEST_TASARIMI.md) · [CI koşuları](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/workflows/ui.yml)
+
+## Neden bu site?
+
+- Giriş, ödeme veya CAPTCHA gerektirmeden gezilen gerçek bir CS2 sitesi.
+- Aynı veri iki ayrı sayfada gösteriliyor. Liste ile detay birbirine karşı doğrulanabiliyor.
+- Değerler matematiksel olarak bağlı: eDPI = DPI × hassasiyet, en-boy oranı = genişlik ÷ yükseklik. Beklenen sonuç, ezberlenmiş sayı yerine sayfadaki güncel değerlerden hesaplanıyor.
+- Seçilen akışlar GitHub Actions üzerinde de çalışıyor.
+
+Sitenin herkese açık bir kullanım şartları sayfası bulunamadı. Otomasyona açık bir izin de açık bir yasak da görülmedi. Bu yüzden testler salt okunur, sıralı ve düşük hacimli gezinmeyle sınırlıdır.
+
+## Test edilen akışlar
+
+| Feature | Vakalar | Konu |
+| --- | --- | --- |
+| [oyuncu_katalogu.feature](src/test/resources/features/oyuncu_katalogu.feature) | PS-01–PS-04 | Liste, takım kadrosu, olmayan oyuncu (negatif), oyuncu detayına geçiş |
+| [oyuncu_ayarlari.feature](src/test/resources/features/oyuncu_ayarlari.feature) | PS-05–PS-07 | eDPI formülü, çözünürlük ve en-boy oranı, liste ile detay tutarlılığı |
+
+7 senaryo bildirimi, 3 Scenario Outline ve toplam 13 çalıştırma.
 
 ## Çalıştırma
 
-Java 17, Maven ve Firefox gerekir. Firefox ve geckodriver standart konumlarda ise Selenium Manager sürücüyü çözümler. Özel kurulumlarda `FIREFOX_BINARY` ve `GECKODRIVER_PATH` ortam değişkenleri çalıştırılabilir dosyaları seçer.
+Java 17, Maven ve Firefox gerekir. Selenium Manager sürücüyü kendisi bulur.
 
-Önce, siteye bağlanmadan adım eşleşmeleri kontrol edilebilir.
-
-```text
-mvn -B -ntp test "-Dcucumber.execution.dry-run=true"
+```bash
+mvn test
 ```
 
-Canlı testleri başlıksız Firefox ile başlatmak için repo kökünde çalıştırın.
-
-```text
-mvn -B -ntp test
-```
-
-Görünür Firefox seçeneği `mvn -B -ntp test "-Dui.headless=false"` komutudur. Canlı koşu herkese açık gezinme, arama ve filtrelemeyle sınırlıdır. HTTP 403/429 veya bir tarayıcı doğrulama ekranı görülürse sonraki senaryolar tarayıcı açmadan durur.
+| Seçenek | Komut |
+| --- | --- |
+| Tarayıcıyı görünür açmak | `mvn test "-Dui.headless=false"` |
+| Siteye gitmeden adım eşleşmesini görmek | `mvn test "-Dcucumber.execution.dry-run=true"` |
+| Firefox veya geckodriver standart konumda değilse | `FIREFOX_BINARY` ve `GECKODRIVER_PATH` ortam değişkenleri |
 
 | Çıktı | Konum |
 | --- | --- |
-| Cucumber HTML ve JSON | `target/cucumber.html` ve `target/cucumber.json` |
-| JUnit/Surefire sonuçları | `target/surefire-reports/` |
-| Başarısız adım görüntüsü | Cucumber eki ve `target/screenshots/` |
+| Cucumber raporu | `target/cucumber.html`, `target/cucumber.json` |
+| JUnit sonuçları | `target/surefire-reports/` |
+| Başarısız senaryonun ekran görüntüsü | `target/screenshots/` ve Cucumber raporu |
 
-Sonuçları arşivlemeden aynı çıktı yollarına yeni bir koşu yazmayın. Dry run yalnızca yapı ve adım eşleşmesi kontrolüdür.
+Dry run yalnız adımların eşleştiğini gösterir, test başarısı sayılmaz. Site HTTP 403/429 veya tarayıcı doğrulaması gösterirse ilk vaka **hata** verir, kalanlar siteye gitmeden atlanır. Koşu yeşil görünmez.
 
-## GitHub Actions
+## CI
 
-**xspect Firefox E2E** iş akışı elle tetiklenir. Ubuntu 24.04 üzerinde Java 17 ve headless Firefox ile tek iş, sıralı dokuz vaka çalıştırır. Test başarısız olursa iş akışı başarısız olur ve raporların yüklenmesi yine denenir. [İş akışı](.github/workflows/ui.yml)
-
-13 Aralık 2026’daki tek tam CI koşusunda 6 vaka geçti ve 3 vaka hata verdi. Ardından test altyapısı düzeltildi. Son yerel hedefli denemede REL-03 zaman aşımı açık kaldı. [Sonuç ve kanıtlar](docs/RAPOR.md) · [GitHub Actions](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49111941231)
-
-Son kalite kontrolünde, `ef79005` üzerindeki çevrimdışı derleme ve dokuz vakanın dry run keşfi başarılı oldu. Koleksiyon dizini erişim ön kontrolünde HTTP 403 döndürdüğü için yeni canlı koşu başlatılmadı. CL-01 ve REL-02 düzeltmelerinin canlı doğrulaması açık. [Erişim ve dry run özeti](docs/test-kanitlari/erisim-on-kontrolu.json)
+[İş akışı](.github/workflows/ui.yml) her `main` push'unda 13 vakayı headless Firefox ile bir kez çalıştırır. Eksik veya atlanan vaka işi kırmızı yapar. Cucumber, Surefire ve günlük dosyaları artefakt olarak saklanır.
 
 ## Proje yapısı
 
 ```text
-pom.xml
-docs/
-  ASAMA_0_KURULUM.md
-  RAPOR.md
-  REL-03_INCELEME.md
-  TEST_TASARIMI.md
-src/test/
-  resources/features/
-    koleksiyon_katalogu.feature
-    koleksiyon_skin_iliskileri.feature
-  java/tr/edu/sakarya/bil002/cs2skins/
-    pages/
-    support/
-    stepdefs/
-    runner/
+src/test/java/tr/edu/sakarya/bil002/cs2skins/
+  pages/      Page, Cs2PlayersPage, PlayerDetailPage, TeamPage
+  stepdefs/   PlayerSteps, BrowserHooks
+  support/    MouseSettings, DisplaySettings, DriverFactory, SiteAccess
+  runner/     CucumberTestRunner
+src/test/resources/features/
 ```
 
-[Kurulum ve sınıf sorumlulukları](docs/ASAMA_0_KURULUM.md)
+## Önceki çalışma
+
+İlk sürüm xspect.gg için yazılmıştı ve hiçbir tam koşusu yeşil bitmedi. Değişikliğin nedeni [raporda](docs/RAPOR.md#k25-karşılaşılan-sorunlar-ve-çözümler), eski kod ve kanıtlar [a04a764 commit'inde](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/tree/a04a7641c217cd534da80bd86fc8d504b6c8c320).
