@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
 public final class SiteAccess {
-    public static final URI ORIGIN = URI.create("https://xspect.gg/");
+    public static final URI ORIGIN = URI.create("https://prosettings.net/");
     private static final List<String> CHALLENGE_TEXT = List.of(
             "access denied", "just a moment", "verify you are human", "checking your browser",
             "too many requests", "complete the security check", "confirm you are human",
