@@ -1,19 +1,21 @@
-name: xspect Firefox E2E
+name: ProSettings Firefox E2E
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: xspect-live-ui
+  group: prosettings-live-ui
   cancel-in-progress: false
 
 jobs:
   firefox:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -29,10 +31,20 @@ jobs:
           firefox --version
           if command -v geckodriver >/dev/null; then geckodriver --version; fi
 
+      # Yalnız bağımlılık indirme ve derleme yinelenir. Testler bir kez koşar.
+      - name: Download dependencies and compile
+        run: |
+          for attempt in 1 2 3; do
+            mvn -B -ntp test -Dcucumber.execution.dry-run=true && exit 0
+            sleep 15
+          done
+          exit 1
+
       - name: Run the live suite once
         run: |
           set -o pipefail
           mkdir -p target
+          rm -rf target/surefire-reports target/cucumber.*
           mvn -B -ntp test -Dui.headless=true 2>&1 | tee target/mvn-test.log
 
       - name: Verify suite completeness
@@ -44,8 +56,8 @@ jobs:
           suites = [ET.parse(file).getroot() for file in files]
           total = sum(int(suite.get('tests', '0')) for suite in suites)
           skipped = sum(int(suite.get('skipped', '0')) for suite in suites)
-          if total != 9 or skipped:
-              raise SystemExit(f'Expected nine completed cases, discovered {total}, skipped {skipped}')
+          if total != 13 or skipped:
+              raise SystemExit(f'Expected 13 completed cases, discovered {total}, skipped {skipped}')
           PY
 
       - name: Write test summary
@@ -55,21 +67,23 @@ jobs:
           from pathlib import Path
           import xml.etree.ElementTree as ET
           with open(__import__('os').environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
-              summary.write('## xspect Firefox E2E\n\n')
+              summary.write('## ProSettings Firefox E2E\n\n')
               files = list(Path('target/surefire-reports').glob('TEST-*.xml'))
               if not files:
                   summary.write('Surefire did not produce a test report. See the job log.\n')
               for file in files:
                   suite = ET.parse(file).getroot()
                   summary.write('Tests | Failures | Errors | Skipped\n--- | --- | --- | ---\n')
-                  summary.write(' | '.join(suite.get(key, '0') for key in ('tests', 'failures', 'errors', 'skipped')) + '\n')
+                  counts = [suite.get(key, '0') for key in ('tests', 'failures', 'errors', 'skipped')]
+                  summary.write(' | '.join(counts) + '\n')
+                  print('::notice title=Cucumber::Toplam {} | Failure {} | Error {} | Atlanan {}'.format(*counts))
           PY
 
       - name: Upload test evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: xspect-firefox-evidence
+          name: prosettings-firefox-evidence
           path: |
             target/cucumber.html
             target/cucumber.json
