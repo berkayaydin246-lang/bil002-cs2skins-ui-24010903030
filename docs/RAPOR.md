@@ -5,7 +5,7 @@
 | Öğrenci | Kemal Berkay Aydın · 24010903030 |
 | Tarih | 16 Aralık 2026 |
 | Kısım 1 reposu | [https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030) |
-| Kısım 2 reposu | [https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030) |
+| Kısım 2 reposu | [https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030) |
 
 ## K2.1 Seçilen uygulama
 
@@ -16,7 +16,7 @@
 - Gerçek bir CS2 sitesi. Giriş, ödeme veya CAPTCHA istemiyor.
 - Aynı ayarlar hem listede hem oyuncu detayında gösteriliyor. İki sayfa birbirine karşı doğrulanabiliyor.
 - Değerler matematiksel olarak bağlı. Beklenen sonuç sayfadaki güncel değerlerden hesaplanıyor, oyuncu ayarını değiştirdiğinde test eskimiyor.
-- Proje yazılmadan önce akışlar GitHub Actions üzerinde denendi ve çalıştı. [Ön kontrol](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49855549625)
+- Proje yazılmadan önce akışlar GitHub Actions üzerinde denendi ve çalıştı. [Ön kontrol](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49855549625)
 
 **Test edilen akışlar:** Oyuncu listesi, listeden oyuncu detayına geçiş, listeden takım sayfasına geçiş ve olmayan oyuncu sayfası.
 
@@ -79,8 +79,8 @@ Bütün beklemeler `Page.until` metodundaki 20 saniyelik `WebDriverWait` ile yap
 
 | Sorun | Gözlem | Çözüm |
 | --- | --- | --- |
-| İlk site kararsızdı | xspect.gg ile yapılan iki tam koşunun ikisi de 6/9 ile bitti. Sitenin 500 sayfası ve bir ön kontrolde HTTP 403 görüldü. Koleksiyon bağlantısı vakası (REL-03) hiç geçmedi ve **kök nedeni bulunamadı**. | Site değiştirildi. Eski kod ve kanıtlar Git geçmişinde [a04a764](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/tree/a04a7641c217cd534da80bd86fc8d504b6c8c320) commit'inde. |
-| Tablo araması CI'da engellendi | Arama yerelde çalıştı. GitHub Actions'ta aramanın çağırdığı `/wp-json/pro/v1/pro-list/` HTTP 403 döndürdü. [Koşu](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49850121309) | Engel aşılmaya çalışılmadı. Arama kapsamdan çıkarıldı, yerine takım kadrosu ve olmayan oyuncu senaryoları eklendi. |
+| İlk site kararsızdı | xspect.gg ile yapılan iki tam koşunun ikisi de 6/9 ile bitti. Sitenin 500 sayfası ve bir ön kontrolde HTTP 403 görüldü. Koleksiyon bağlantısı vakası (REL-03) hiç geçmedi ve **kök nedeni bulunamadı**. | Site değiştirildi. Eski kod ve kanıtlar Git geçmişinde [a04a764](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/tree/a04a7641c217cd534da80bd86fc8d504b6c8c320) commit'inde. |
+| Tablo araması CI'da engellendi | Arama yerelde çalıştı. GitHub Actions'ta aramanın çağırdığı `/wp-json/pro/v1/pro-list/` HTTP 403 döndürdü. [Koşu](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49850121309) | Engel aşılmaya çalışılmadı. Arama kapsamdan çıkarıldı, yerine takım kadrosu ve olmayan oyuncu senaryoları eklendi. |
 | Engel koşuyu yeşil gösterebiliyordu | Eski kod 403 görünce testi yalnız atlıyordu ve Maven başarılı bitiyordu. | Engeli ilk gören vaka artık hata veriyor. CI ayrıca 13 vakanın tamamlandığını denetliyor. |
 | Yavaş sayfa yüklemesi | İkinci yerel koşuda PS-07A, 25 saniyelik sayfa yükleme sınırına takıldı (12/13). O sırada makinede başka işler de çalışıyordu. | Sayfa yükleme sınırı 60 saniyeye çıkarıldı. Doğrulamalar ve açık beklemeler değişmedi. Sonraki koşu 13/13. |
 | Kırılgan locator riski | Liste sütunlarının sırası değişebilir. | Sütun yeri sabit numarayla değil, `DPI`, `Sens` ve `eDPI` başlık metinleriyle bulunuyor. Detayda `data-field` öznitelikleri kullanılıyor. |
@@ -91,14 +91,16 @@ Bütün beklemeler `Page.until` metodundaki 20 saniyelik `WebDriverWait` ile yap
 | Koşu | Ortam | Commit | Sonuç |
 | --- | --- | --- | --- |
 | Yerel 1 | Windows 11, Firefox 162 headless | `908a12f` | 13/13 geçti |
-| [CI 49858456722](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49858456722) | Ubuntu 24.04, headless Firefox | `3a4e79b` | 13/13 geçti, 0 atlanan |
+| [CI 49858456722](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49858456722) | Ubuntu 24.04, headless Firefox | `3a4e79b` | 13/13 geçti, 0 atlanan |
 | Yerel 2 | Windows 11, Firefox 162 headless | `3a4e79b` | 12/13, PS-07A sayfa yükleme zaman aşımı |
 | Yerel 3 | Windows 11, Firefox 162 headless | `a1d79ec` | 13/13 geçti |
-| [CI 49863573573](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49863573573) | Ubuntu 24.04, headless Firefox | `a1d79ec` | 13/13 geçti, 0 atlanan |
+| [CI 49863573573](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49863573573) | Ubuntu 24.04, headless Firefox | `a1d79ec` | 13/13 geçti, 0 atlanan |
 
-Test kodu `a1d79ec` sonrasında değişmedi. Sonraki belge commit'leri de aynı testleri CI'da yeniden çalıştırır. [Güncel koşular](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/workflows/ui.yml)
+Test kodu `a1d79ec` sonrasında değişmedi. Sonraki belge commit'leri de aynı testleri CI'da yeniden çalıştırır. [Güncel koşular](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/workflows/ui.yml)
 
 ![GitHub Actions: a1d79ec üzerinde 13 vaka, 0 hata, 0 atlanan](img/ci-actions.png)
+
+Repo 16 Aralık 2026’da `bil002-cs2skins-ui-24010903030` adından `bil002-prosettings-ui-24010903030` adına geçirildi. Yukarıdaki görüntü, ad değişikliğinden önceki gerçek koşuya aittir.
 
 ![Cucumber HTML raporu, üçüncü yerel koşu: 13/13 geçti](img/cucumber.png)
 

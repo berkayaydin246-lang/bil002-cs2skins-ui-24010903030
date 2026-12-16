@@ -55,4 +55,4 @@ Hesaplama sınıfları yanlış değerlerle de denendi: 800 × 1.337 için 1069.
 
 ## Kapsam dışı bırakılan: tablo araması
 
-Arama kutusu ilk tasarımda vardı ve yerelde çalıştı. GitHub Actions'ta ise aramanın çağırdığı `/wp-json/pro/v1/pro-list/` isteği HTTP 403 aldı ([koşu](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49850121309)). Site ayrıca robots.txt'de `/wp-json/` yolunu botlara kapatıyor. Engeli aşmaya çalışmak yerine arama kapsamdan çıkarıldı. Kalan akışlar siteye arka planda böyle bir istek göndermiyor. Aramanın çalışıp çalışmadığı bu projede test edilmiyor.
+Arama kutusu ilk tasarımda vardı ve yerelde çalıştı. GitHub Actions'ta ise aramanın çağırdığı `/wp-json/pro/v1/pro-list/` isteği HTTP 403 aldı ([koşu](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49850121309)). Site ayrıca robots.txt'de `/wp-json/` yolunu botlara kapatıyor. Engeli aşmaya çalışmak yerine arama kapsamdan çıkarıldı. Kalan akışlar siteye arka planda böyle bir istek göndermiyor. Aramanın çalışıp çalışmadığı bu projede test edilmiyor.

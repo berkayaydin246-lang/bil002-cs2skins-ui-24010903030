@@ -2,7 +2,7 @@
 
 [prosettings.net](https://prosettings.net/lists/cs2/) üzerindeki CS2 profesyonel oyuncu listesi, oyuncu detayı ve takım sayfaları gerçek Firefox ile test edilir. Java 17, Maven, Selenium 4, Cucumber-JVM ve JUnit 5 kullanılır.
 
-[Rapor](docs/RAPOR.md) · [Test tasarımı ve izlenebilirlik](docs/TEST_TASARIMI.md) · [CI koşuları](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/workflows/ui.yml)
+[Rapor](docs/RAPOR.md) · [Test tasarımı ve izlenebilirlik](docs/TEST_TASARIMI.md) · [CI koşuları](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/workflows/ui.yml)
 
 ## Neden bu site?
 
@@ -61,4 +61,4 @@ src/test/resources/features/
 
 ## Önceki çalışma
 
-İlk sürüm xspect.gg için yazılmıştı ve hiçbir tam koşusu yeşil bitmedi. Değişikliğin nedeni [raporda](docs/RAPOR.md#k25-karşılaşılan-sorunlar-ve-çözümler), eski kod ve kanıtlar [a04a764 commit'inde](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/tree/a04a7641c217cd534da80bd86fc8d504b6c8c320).
+İlk sürüm xspect.gg için yazılmıştı ve hiçbir tam koşusu yeşil bitmedi. Değişikliğin nedeni [raporda](docs/RAPOR.md#k25-karşılaşılan-sorunlar-ve-çözümler), eski kod ve kanıtlar [a04a764 commit'inde](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/tree/a04a7641c217cd534da80bd86fc8d504b6c8c320).
