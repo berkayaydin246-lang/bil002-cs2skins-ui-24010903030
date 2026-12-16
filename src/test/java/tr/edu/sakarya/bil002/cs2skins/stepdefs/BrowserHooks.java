@@ -71,7 +71,7 @@ public final class BrowserHooks {
     private static void checkForLateBlock(Scenario scenario) {
         try {
             access.ensureAvailable();
-        } catch (TestAbortedException blocked) {
+        } catch (IllegalStateException | TestAbortedException blocked) {
             captureFailure(scenario);
             throw blocked;
         }

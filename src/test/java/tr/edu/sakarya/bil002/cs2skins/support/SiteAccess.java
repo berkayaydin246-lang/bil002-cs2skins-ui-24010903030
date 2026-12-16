@@ -9,10 +9,11 @@ import java.net.URI;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 public final class SiteAccess {
-    public static final URI ORIGIN = URI.create("https://xspect.gg/");
+    public static final URI ORIGIN = URI.create("https://prosettings.net/");
     private static final List<String> CHALLENGE_TEXT = List.of(
             "access denied", "just a moment", "verify you are human", "checking your browser",
             "too many requests", "complete the security check", "confirm you are human",
@@ -20,6 +21,7 @@ public final class SiteAccess {
     );
 
     private final AtomicReference<String> stopReason = new AtomicReference<>();
+    private final AtomicBoolean reported = new AtomicBoolean();
 
     public Network observe(WebDriver driver) {
         var network = new Network(driver);
@@ -61,10 +63,16 @@ public final class SiteAccess {
         ensureAvailable();
     }
 
+    /** Engel görülürse ilk vaka hata verir, sonraki vakalar siteye gitmeden atlanır. Koşu yeşil görünmez. */
     public void ensureAvailable() {
         String reason = stopReason.get();
-        if (reason != null) {
-            throw new TestAbortedException("Canlı xspect koşusu durduruldu. " + reason);
+        if (reason == null) {
+            return;
         }
+        String message = "Canlı koşu durduruldu. " + reason;
+        if (reported.compareAndSet(false, true)) {
+            throw new IllegalStateException(message);
+        }
+        throw new TestAbortedException(message);
     }
 }
