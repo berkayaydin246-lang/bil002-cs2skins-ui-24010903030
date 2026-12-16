@@ -1,35 +1,26 @@
 name: ProSettings CI access check
 
+# Siteye istek göndermez. Yalnız önceki koşunun artefaktını okur.
 on:
   push:
     branches: [dogrulama/prosettings-ci]
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  smoke:
+  teshis:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
+      - uses: actions/download-artifact@v7
         with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-      - name: Run one smoke session
-        run: |
-          set -o pipefail
-          mkdir -p target
-          mvn -B -ntp test -Dtest=ProSettingsSmokeTest 2>&1 | tee target/smoke.log
-          grep 'SMOKE' target/smoke.log | sed 's/^/::notice::/'
-          grep -E 'Tests run: 1, Failures: 0, Errors: 0, Skipped: 0$' target/smoke.log
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: prosettings-smoke
-          path: |
-            target/smoke.log
-            target/screenshots/
-            target/surefire-reports/
+          run-id: 49850121309
+          github-token: ${{ github.token }}
+          path: onceki
+      - run: |
+          find onceki -type f
+          F=$(find onceki -name smoke.log)
+          grep -nE 'SMOKE|Aborted|durduruldu|HTTP 4|Tests run|WARN' "$F" | head -8 | cut -c1-380 | sed 's/^/::notice::/'
+          find onceki -name 'TEST-*.xml' -exec grep -hoE '<skipped[^>]{0,400}' {} \; | head -2 | sed 's/^/::notice::/'
